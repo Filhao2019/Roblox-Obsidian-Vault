@@ -25,11 +25,11 @@ Map of content for sound effects, music and audio code. Start with the chart-bas
 
 ## Quick start for an agent
 
-1. Read [[What Makes a Sound Satisfying]] (principles) and [[UI Sounds]] (first sounds players hear).
-2. Source assets from [[Sound Sources and Libraries]] or make them via [[Making SFX]]; check Roblox upload rules (20 MB, 7 minutes, 48 kHz, monthly free upload limits).
-3. Drop in [[Audio Implementation in Luau]] and tune.
-4. Add ambience and adaptive music per [[Ambience and Music]]; give players volume and opt-out toggles.
-5. Pair with [[VFX MOC]] and [[Animation MOC]] so audio, particles and motion peak together.
+1. Use [[LihFolk SFX Guide]] to pick notes for the cue, from impact and character sounds through world ambience and accessibility.
+2. Read [[What Makes a Sound Satisfying]] and the matching area note. Source or create audio with [[Sound Sources and Libraries]] and [[Making SFX]]. Verify current upload limits, license and experience access.
+3. Use [[Audio Implementation in Luau]] as a reference and test within the project's playback system.
+4. Add ambience and adaptive music with [[Ambience and Music]]. Verify volume controls and opt-out behavior.
+5. Use [[VFX and Audio Brief]] to align the cue with [[VFX MOC]] and [[Animation MOC]].
 
 ## Related areas
 

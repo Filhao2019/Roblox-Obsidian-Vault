@@ -13,7 +13,7 @@ An [Obsidian](https://obsidian.md) vault of references for building Roblox games
 Each topic ships as its own plugin with one skill, so Claude loads only the notes for that topic. Asking for "cartoony UI" uses the `cartoony-ui` skill instead of searching the whole vault.
 
 ```
-/plugin marketplace add Filhao2019/Roblox-Obsidian-Vault
+/plugin marketplace add VentuZAB1/Roblox-Obsidian-Vault
 /plugin install cartoony-ui@roblox-obsidian-vault
 ```
 
@@ -43,6 +43,12 @@ These additions are passive Markdown. They add no scripts, dependencies, hooks, 
 ## Data
 
 Game stats come from Roblox's public APIs (`explore-api` chart sorts and `games.roblox.com`), snapshot **2026-11-02**. Raw data lives in `_Data/`.
+
+## Effects and sounds
+
+Start with [VFX and Audio Brief](10%20Reference%20Workflows/VFX%20and%20Audio%20Brief.md) for a shared cue timeline and verification plan. [VFXmith Reference Library](07%20VFX/VFXmith%20Reference%20Library.md) provides offline search across 1,188 effect records and links to the pinned upstream layer cards. [LihFolk SFX Guide](06%20SFX%20and%20Audio/LihFolk%20SFX%20Guide.md) routes sound design, playback, mixing and accessibility work to the credited original chapters. The generated `roblox-vfx` and `roblox-audio` skills both include the brief.
+
+VFXmith metadata is MIT-licensed by Frxctured. Its downloadable models, media and Roblox assets keep their individual terms. See [VFXmith Source and Security Review](07%20VFX/VFXmith%20Source%20and%20Security%20Review.md) and the [bundled license](./_Data/vfxmith/LICENSE.txt).
 
 ## Notes
 

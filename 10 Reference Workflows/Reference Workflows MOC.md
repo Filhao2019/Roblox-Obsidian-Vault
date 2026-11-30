@@ -27,6 +27,8 @@ Turn selected visual references into original Roblox implementation briefs. Thes
 | [[VFX and Audio Brief]] | A synchronized cue with lifecycle and mix checks |
 | [[Branding and Thumbnail Brief]] | Original composition and a measurable visual hypothesis |
 
+For cues with both visual and audio feedback, use [[VFXmith Reference Library]] for effect studies and [[LihFolk SFX Guide]] for sound design and playback. The [[VFX and Audio Brief]] ties them to one event timeline and acceptance test.
+
 ## Development planning and review
 
 These original Markdown guides and blank worksheets add feature planning, asset review, test records and release preparation. They contain no executable code, automatic tracker actions or tool installation. Copy completed records into the relevant private project; the public library holds reusable blanks. Reading a guide grants no additional tool permissions or authorization.
