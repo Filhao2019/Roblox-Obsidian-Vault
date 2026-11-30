@@ -42,12 +42,12 @@
     {
       "name": "roblox-audio",
       "source": "./.plugins/roblox-audio",
-      "description": "Roblox SFX and audio: satisfying sounds, UI and combat SFX, ambience, music rules and the Audio API. Use for any Roblox sound design or audio code task."
+      "description": "Roblox SFX and audio: LihFolk sound design, UI and combat feedback, spatial playback, ambience, mixing, accessibility, music and the Audio API. Use for sound design and audio code."
     },
     {
       "name": "roblox-vfx",
       "source": "./.plugins/roblox-vfx",
-      "description": "Roblox VFX and lighting: particles, beams, trails, ability and reward effects, weather, flipbooks and stylised lighting. Use for any Roblox visual-effect or lighting task."
+      "description": "Roblox VFX and lighting: VFXmith reference cards, particles, beams, trails, abilities, weather, flipbooks and cue timing. Use for visual effect design, implementation and review."
     },
     {
       "name": "roblox-coding",

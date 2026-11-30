@@ -23,4 +23,4 @@ This skill bundles 85 notes from the Roblox Obsidian Vault under `references/`.
 
 Full list: [references/INDEX.md](references/INDEX.md)
 
-Notes whose INDEX.md entry says LihFolk are from LihFolk Vault V2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), copied unchanged.
+Notes marked LihFolk in the index are unchanged from [LihFolk Vault V2 by LihFolk](https://github.com/lihfolk-cy/v2-vault/tree/43ba05dbad93e9ff4e4b06633d10260ca59f0602) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,13 +1,13 @@
 ---
 name: roblox-audio
-description: "Roblox SFX and audio: satisfying sounds, UI and combat SFX, ambience, music rules and the Audio API. Use for any Roblox sound design or audio code task."
+description: "Roblox SFX and audio: LihFolk sound design, UI and combat feedback, spatial playback, ambience, mixing, accessibility, music and the Audio API. Use for sound design and audio code."
 ---
 
 # roblox-audio
 
-Roblox SFX and audio: satisfying sounds, UI and combat SFX, ambience, music rules and the Audio API. Use for any Roblox sound design or audio code task.
+Roblox SFX and audio: LihFolk sound design, UI and combat feedback, spatial playback, ambience, mixing, accessibility, music and the Audio API. Use for sound design and audio code.
 
-This skill bundles 22 notes from the Roblox Obsidian Vault under `references/`.
+This skill bundles 29 notes from the Roblox Obsidian Vault under `references/`.
 
 ## How to use
 
@@ -20,7 +20,12 @@ This skill bundles 22 notes from the Roblox Obsidian Vault under `references/`.
 ## Start here
 
 - [Audio MOC](<references/Audio MOC.md>)
+- [LihFolk SFX Guide](<references/LihFolk SFX Guide.md>)
+- [VFX and Audio Brief](<references/VFX and Audio Brief.md>)
 
 Full list: [references/INDEX.md](references/INDEX.md)
 
-Notes whose INDEX.md entry says LihFolk are from LihFolk Vault V2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), copied unchanged.
+Notes marked LihFolk in the index are unchanged from [LihFolk Vault V2 by LihFolk](https://github.com/lihfolk-cy/v2-vault/tree/43ba05dbad93e9ff4e4b06633d10260ca59f0602) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Use the shared brief for timing, authority, asset rights and playtest evidence. Use the `roblox-vfx` skill for the other half of a combined cue.
+For wiki targets with a folder or display label, look up the final target filename in the bundled reference index. Use the vault checkout for project workflows and the local effects search.
