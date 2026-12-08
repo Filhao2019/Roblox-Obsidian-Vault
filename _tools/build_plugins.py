@@ -70,16 +70,22 @@ PLUGINS = {
         ['05 Animation and Cutscenes/*', L + '08 Animation/*', '09 Visual References/Animation Video Library.md'],
         ['Animation MOC']),
     'roblox-audio': (
-        'Roblox SFX and audio: satisfying sounds, UI and combat SFX, ambience, music rules and the Audio API. '
-        'Use for any Roblox sound design or audio code task.',
+        'Roblox SFX and audio: LihFolk sound design, UI and combat feedback, spatial playback, '
+        'ambience, mixing, accessibility, music and the Audio API. Use for sound design and audio code.',
         ['06 SFX and Audio/*', L + '07 Lighting VFX and Audio/*Sound*.md', L + '07 Lighting VFX and Audio/*Audio*.md',
-         L + '07 Lighting VFX and Audio/*Music*.md'],
-        ['Audio MOC']),
+         L + '07 Lighting VFX and Audio/*Music*.md', L + '17 Pipelines/Audio Pipeline.md',
+         L + '42 Accessibility and Inclusive Design/Captions and Audio Accessibility.md',
+         L + '47 Game Feel and Juice/Feedback Timing - Sound Visual and Haptic Sync.md',
+         L + '56 Field Notes/Sound Design Pitfalls - Reused Ids Onsets and Layered Loops.md',
+         L + '58 Player QoL and Game Tweaks/Audio Mixer Settings with SoundGroups.md',
+         '10 Reference Workflows/VFX and Audio Brief.md'],
+        ['Audio MOC', 'LihFolk SFX Guide', 'VFX and Audio Brief']),
     'roblox-vfx': (
-        'Roblox VFX and lighting: particles, beams, trails, ability and reward effects, weather, flipbooks and '
-        'stylised lighting. Use for any Roblox visual-effect or lighting task.',
-        ['07 VFX/*', L + '07 Lighting VFX and Audio/*', '09 Visual References/VFX Pack Board.md'],
-        ['VFX MOC', 'VFX Design Playbook']),
+        'Roblox VFX and lighting: VFXmith reference cards, particles, beams, trails, abilities, weather, '
+        'flipbooks and cue timing. Use for visual effect design, implementation and review.',
+        ['07 VFX/*', L + '07 Lighting VFX and Audio/*', '09 Visual References/VFX Pack Board.md',
+         '10 Reference Workflows/VFX and Audio Brief.md'],
+        ['VFX MOC', 'VFXmith Reference Library', 'VFX and Audio Brief', 'VFX Design Playbook']),
     'roblox-coding': (
         'Roblox Luau engineering: architecture, data saving, remotes, anti-exploit, performance, genre systems, '
         'physics and an API atlas. Use when writing, reviewing or debugging Roblox Luau code.',
@@ -136,7 +142,10 @@ def build(root=ROOT):
         lihfolk = any(d['path'].startswith(L) for d in picked)
         index = [f'# {name} note index', '']
         for d in picked:
-            index.append(f"- {link(Path(d['path']).name, d['title'])} [{d['status']}{', LihFolk' if d['path'].startswith(L) else ''}] — {d['summary'][:200]}".replace('references/', '', 1))
+            summary = d['summary'][:200]
+            if name in {'roblox-audio', 'roblox-vfx'}:
+                summary = summary.rstrip()
+            index.append(f"- {link(Path(d['path']).name, d['title'])} [{d['status']}{', LihFolk' if d['path'].startswith(L) else ''}] — {summary}".replace('references/', '', 1))
         (skill / 'references' / 'INDEX.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
         body = [
             '---', f'name: {name}', f'description: {json.dumps(description)}', '---', '',
@@ -153,8 +162,19 @@ def build(root=ROOT):
             f'Full list: [references/INDEX.md](references/INDEX.md)', '',
         ]
         if lihfolk:
-            body += ['Notes whose INDEX.md entry says LihFolk are from LihFolk Vault V2, CC BY 4.0 '
-                     '(https://creativecommons.org/licenses/by/4.0/), copied unchanged.', '']
+            body += ['Notes marked LihFolk in the index are unchanged from '
+                     '[LihFolk Vault V2 by LihFolk](https://github.com/lihfolk-cy/v2-vault/tree/'
+                     '43ba05dbad93e9ff4e4b06633d10260ca59f0602) under '
+                     '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).', '']
+        if name in {'roblox-audio', 'roblox-vfx'}:
+            companion = 'roblox-vfx' if name == 'roblox-audio' else 'roblox-audio'
+            body += [
+                'Use the shared brief for timing, authority, asset rights and playtest evidence. '
+                f'Use the `{companion}` skill for the other half of a combined cue.',
+                'For wiki targets with a folder or display label, look up the final target filename '
+                'in the bundled reference index. Use the vault checkout for project workflows and the local effects search.',
+                '',
+            ]
         assert all(t in by_title for t in start), f'{name}: start note missing'
         (skill / 'SKILL.md').write_text('\n'.join(body), encoding='utf-8')
         (plugin / '.claude-plugin').mkdir()

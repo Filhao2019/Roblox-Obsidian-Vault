@@ -10,6 +10,13 @@ This vault is a reference library for building Roblox games with AI. It collects
 4. Code in this vault is reference material. Notes marked `status: untested` have not been run in Studio — test before shipping.
 5. Chart numbers (CCU, visits) are snapshots. The dated chart note says when they were pulled.
 
+## VFX and SFX tasks
+
+1. Start with [[VFX and Audio Brief]] to establish the player-facing cue, authoritative event, audience and cleanup. Route visual study through [[VFX MOC]] and [[VFXmith Reference Library]]. Route sound design, playback and mixing through [[Audio MOC]] and [[LihFolk SFX Guide]].
+2. Inspect a small set of references and record their role. VFXmith's bundled index and upstream cards are study material. Verify asset provenance and experience access before reuse. Use [[VFXmith Source and Security Review]] and [[Third Party Asset Intake Review]] for external scripts, models and plugins.
+3. Use one cue timeline. Capture the effect from a gameplay camera, audition the mix with other sounds active, and exercise repeated triggers, two-client visibility and cleanup. Record what was actually checked with [[Evidence Record]].
+4. For game work, run any helpers as linked sessions in distinct lanes under the owner's workflow. Share screenshots and review results in chat.
+
 ## Writing to the vault
 
 After changing notes, run `python _tools/build_plugins.py` so the Claude Code plugins in `.plugins/` match. New notes join a plugin only if they match a glob in its `PLUGINS` entry.
@@ -26,6 +33,8 @@ After changing notes, run `python _tools/build_plugins.py` so the Claude Code pl
 | `06 SFX and Audio/` | Game SFX, sound design, sources, audio code |
 | `07 VFX/` | Particles, beams, trails, packs, effect breakdowns |
 | `08 Coding/` | Architecture, data, networking, genre systems, libraries |
+| `10 Reference Workflows/` | Agent briefs, asset intake, implementation evidence and release planning |
+| `11 LihFolk V2/` | Credited third-party technical library |
 | `_Data/` | Raw machine-readable snapshots (JSON) |
 | `_Templates/` | Note templates |
 
@@ -53,7 +62,7 @@ Then: one-paragraph summary → body sections → `## References` → a `Links:`
 
 ### Links
 
-- Link other notes with `[[Note Name]]` using the exact filename (no folder, no `.md`).
+- Link vault notes with `[[Note Name]]` using the exact filename. Use a full vault-relative target without `.md` for links into `11 LihFolk V2/`, so the cited original is unambiguous.
 - Game profile names are fixed — see the registry below. Link games whenever you mention one.
 - Add new notes to the folder MOC so nothing is orphaned.
 
@@ -75,9 +84,9 @@ UI (`04 UI and GUI/`): UI MOC · Roblox Top 30 UI Study 2026-11-19 · Roblox UI 
 
 Animation (`05 Animation and Cutscenes/`): Animation MOC · Animation Principles for Roblox · Locomotion Walk Run Sprint · Idle and Breathing · Jump Fall and Land · Crouch Crawl Slide and Climb · Swim and Other Movement · Combat and Ability Animations · Emotes and Social Animations · Moon Animator Guide · Blender and Other Animation Tools · Cutscenes and Camera Work · Animation Implementation in Luau · Animation References
 
-Audio (`06 SFX and Audio/`): Audio MOC · SFX of Top Games · What Makes a Sound Satisfying · UI Sounds · Combat and Impact Sounds · Ambience and Music · Making SFX · Sound Sources and Libraries · Audio Implementation in Luau · Audio References
+Audio (`06 SFX and Audio/`): Audio MOC · LihFolk SFX Guide · SFX of Top Games · What Makes a Sound Satisfying · UI Sounds · Combat and Impact Sounds · Ambience and Music · Making SFX · Sound Sources and Libraries · Audio Implementation in Luau · Audio References
 
-VFX (`07 VFX/`): VFX MOC · VFX of Top Games · VFX Fundamentals · Combat and Ability VFX · Reward and Rarity VFX · Environmental and Weather VFX · VFX Packs and Marketplaces · VFX Textures and Flipbooks · VFX Implementation in Luau · VFX References
+VFX (`07 VFX/`): VFX MOC · VFXmith Reference Library · VFXmith Source and Security Review · VFX of Top Games · VFX Fundamentals · Combat and Ability VFX · Reward and Rarity VFX · Environmental and Weather VFX · VFX Packs and Marketplaces · VFX Textures and Flipbooks · VFX Implementation in Luau · VFX References
 
 Coding (`08 Coding/`): Coding MOC · Project Architecture and Frameworks · Data Saving and Player Profiles · Networking and Remotes · Security and Anti-Exploit · Code Performance and Optimization · Combat Systems · Pet Egg and Gacha Systems · Steal and Base Systems · Fishing Systems · Tower Defense Systems · Round-Based and Horror Systems · Trading Systems · Open Source Libraries · Coding References
 

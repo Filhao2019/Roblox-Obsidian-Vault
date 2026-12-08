@@ -7,6 +7,7 @@ Run from the vault root:
 ```shell
 python _tools/vault.py search "mobile UI"
 python _tools/vault.py search "data saving" --json -k 5
+python _tools/vault.py effects "shockwave" --category impact -k 4
 python _tools/vault.py read "UI Layout and Motion Visual Study"
 python _tools/vault.py read "Reference Driven Roblox Workflow" --heading "1. Define the decision"
 python _tools/vault.py check
@@ -14,6 +15,8 @@ python -m unittest discover -s _tools -p test_vault.py
 ```
 
 Search weights titles, headings, tags and body terms and returns short summaries, paths, headings and the existing status. A highly ranked stub is still a stub. Ranking is a simple lexical heuristic; no retrieval benchmark or token savings are claimed. Supply alternate terms when a query has no match. Section reading uses an exact title or vault-relative path and exact heading; ambiguous titles are rejected.
+
+`effects` gives extra weight to matching category and tag words. It reads the bundled VFXmith index and returns study card links at the imported revision. Opening those cards requires network access.
 
 Validation checks note properties, unique wikilink/file-embed targets and the existing media manifest's paths, sizes and SHA-256 values. Markdown examples in fenced blocks and inline code are ignored for link checking. Templates may have placeholder titles/dates. Root administrative documents are exempt from note metadata. External URLs, heading anchors, runtime code behavior, API freshness and security are not checked. Existing source stubs remain visible.
 

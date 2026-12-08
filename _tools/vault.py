@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', '.obsidian', '.plugins', '.cache', '__pycache__', '_tools'}
 VENDORED = '11 LihFolk V2'  # third-party CC BY import: searchable, not held to this vault's note rules
 ADMIN = {'README.md', 'CHANGELOG.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE.md'}
+VFXMITH_INDEX = Path('_Data/vfxmith/index.jsonl')
+VFXMITH_REVISION = '4c21a57273bd04ea91d8f333d0c3f2e6aec3b1f7'
 
 
 def prose(text):
@@ -107,15 +109,45 @@ def read_section(root, title, heading=None):
     return f"{doc['path']} [status: {doc['status']}]\n\n{text.strip()}"
 
 
+def find_effects(root, query, category=None, limit=5):
+    """Search VFXmith metadata locally and return references to the pinned cards."""
+    terms = set(words(query))
+    hits = []
+    with (root / VFXMITH_INDEX).open(encoding='utf-8') as index:
+        for line in index:
+            effect = json.loads(line)
+            if category and effect['category'] != category:
+                continue
+            labels = set(words(' '.join([effect['category'], *effect['tags']])))
+            details = set(words(' '.join(effect[key] for key in ('file', 'path', 'names'))))
+            score = 2 * len(terms & labels) + len(terms & details)
+            if not score:
+                continue
+            card = effect['card']
+            if not re.fullmatch(r'library/cards/[a-z]+/[0-9a-f]{12}\.md', card):
+                raise ValueError(f'Invalid VFXmith card path: {card}')
+            hits.append((score, {
+                'id': effect['id'], 'category': effect['category'], 'layers': effect['layers'],
+                'driver': effect['driver'], 'source': effect['file'], 'instance': effect['path'],
+                'card_url': f'https://github.com/Frxctured/roblox-vfxmith/blob/{VFXMITH_REVISION}/{card}',
+            }))
+    hits.sort(key=lambda hit: (-hit[0], hit[1]['id']))
+    return [record for _, record in hits[:limit]]
+
+
 def check(root):
     errors = []
     docs = notes(root)
     targets = {}
     for path in root.rglob('*'):
         parts = path.relative_to(root).parts
-        if not path.is_file() or any(p in EXCLUDED for p in parts) or parts[0] == VENDORED:
+        if not path.is_file() or any(p in EXCLUDED for p in parts):
             continue
         rel = path.relative_to(root).as_posix()
+        if parts[0] == VENDORED:
+            if path.suffix == '.md':
+                targets[rel[:-3]] = {rel}
+            continue
         for key in {rel, path.name, rel[:-3] if path.suffix == '.md' else rel,
                     path.stem if path.suffix == '.md' else path.name}:
             targets.setdefault(key, set()).add(rel)
@@ -183,14 +215,19 @@ def main():
     query.add_argument('query')
     query.add_argument('-k', type=int, default=3)
     query.add_argument('--json', action='store_true')
+    effects = commands.add_parser('effects', help='Find pinned VFXmith cards using the local metadata index')
+    effects.add_argument('query')
+    effects.add_argument('--category')
+    effects.add_argument('-k', type=int, default=5)
+    effects.add_argument('--json', action='store_true')
     read = commands.add_parser('read', help='Read one exact note or heading')
     read.add_argument('title')
     read.add_argument('--heading')
     commands.add_parser('check', help='Check note metadata, wikilinks, embeds and media integrity')
     args = parser.parse_args()
+    if args.command in {'search', 'effects'} and not 1 <= args.k <= 50:
+        parser.error('-k must be between 1 and 50')
     if args.command == 'search':
-        if not 1 <= args.k <= 50:
-            parser.error('-k must be between 1 and 50')
         hits = search(ROOT, args.query, args.k)
         if args.json:
             print(json.dumps(hits, indent=2, ensure_ascii=False))
@@ -199,6 +236,19 @@ def main():
                 print(f"{hit['title']} [status: {hit['status']}]\n{hit['path']}\n{hit['summary']}\nHeadings: {' | '.join(hit['headings'])}\n")
             if not hits:
                 print('No matching notes.')
+    elif args.command == 'effects':
+        try:
+            hits = find_effects(ROOT, args.query, args.category, args.k)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        if args.json:
+            print(json.dumps(hits, indent=2, ensure_ascii=False))
+        else:
+            for hit in hits:
+                print(f"{hit['id']} [{hit['category']}] · {hit['layers']} layers · {hit['driver']}\n"
+                      f"{hit['source']} :: {hit['instance']}\n{hit['card_url']}\n")
+            if not hits:
+                print('No matching effects.')
     elif args.command == 'read':
         try:
             print(read_section(ROOT, args.title, args.heading))

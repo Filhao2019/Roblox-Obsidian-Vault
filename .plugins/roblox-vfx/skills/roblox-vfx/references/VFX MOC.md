@@ -25,6 +25,8 @@ Visual effects: what the top games do and how to build it. Researched: [[VFX of 
 ## Visual study
 
 - [[Particles and Beams Visual Study]] — embedded reference images and short clips, with study prompts and attribution.
+- [[VFXmith Reference Library]] — searchable effect metadata, pinned layer cards and a Studio review loop.
+- [[VFXmith Source and Security Review]] — import scope, license terms and script review findings.
 
 
 ## Reference implementation brief

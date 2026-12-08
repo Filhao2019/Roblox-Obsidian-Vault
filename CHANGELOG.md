@@ -1,5 +1,11 @@
 # Changelog
 
+## VFX and SFX knowledge base — 2026-11-30
+
+- Added local search across 1,188 pinned VFXmith effect records, with links to upstream cards, studies and authoring guidance.
+- Added a LihFolk SFX reading map and a worked cue plan. Expanded the shared VFX and audio brief with timing, authority, provenance, cleanup and playtest coverage.
+- Updated the vault navigation and agent instructions. Regenerated the audio and visual-effects skills with the shared brief.
+
 ## v2.5.0 — Brainrot Games and Voxel Models — 2026-11-20
 
 - Added Brainrot Games Roundup, comparing Steal a Brainrot, Grow a Garden, Steal An Egg, Escape Tsunami for Brainrots and Plants vs Brainrots. It covers their loops, rarity × mutation systems, timers and lessons.

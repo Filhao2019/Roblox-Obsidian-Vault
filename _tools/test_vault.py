@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vault import check, read_section, search
+from vault import ROOT, VFXMITH_INDEX, check, find_effects, read_section, search
 
 
 class VaultTests(unittest.TestCase):
@@ -67,6 +67,29 @@ class VaultTests(unittest.TestCase):
     def test_inline_link_examples_are_ignored(self):
         self.note('Example', 'Use `[[Note Name]]` to add a link.')
         self.assertEqual(check(self.root)['errors'], [])
+
+    def test_vendored_links_require_the_qualified_path(self):
+        vendor = self.root / '11 LihFolk V2' / 'Audio'
+        vendor.mkdir(parents=True)
+        (vendor / 'Sound.md').write_text('# Sound', encoding='utf-8')
+        self.note('Example', '[[11 LihFolk V2/Audio/Sound|Sound]]')
+        self.assertEqual(check(self.root)['errors'], [])
+        self.note('Example', '[[Sound]]')
+        self.assertIn('missing link/embed Sound', check(self.root)['errors'][0])
+
+    def test_vfxmith_index_and_search(self):
+        index = (ROOT / VFXMITH_INDEX).read_text(encoding='utf-8')
+        self.assertEqual(hashlib.sha256(index.encode('utf-8')).hexdigest(),
+                         '3ba4becb5ca0136960aa29223da6edb88f7dcc00d1e5d2ad78e574f627e23022')
+        records = [json.loads(line) for line in index.splitlines()]
+        self.assertEqual(len(records), 1188)
+        self.assertEqual(len({record['id'] for record in records}), len(records))
+        hits = find_effects(ROOT, 'impact shockwave', category='impact', limit=3)
+        self.assertEqual(len(hits), 3)
+        for hit in hits:
+            self.assertEqual(hit['category'], 'impact')
+            self.assertTrue(hit['card_url'].endswith(f"/library/cards/impact/{hit['id']}.md"))
+        self.assertEqual(find_effects(ROOT, 'zzznosuchcue'), [])
 
 
 if __name__ == '__main__':
